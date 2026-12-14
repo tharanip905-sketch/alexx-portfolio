@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", "Orbitron", system-ui, sans-serif;
+  --font-tech: "Orbitron", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #020609;
+  --color-navy-deep: #061521;
+  --color-dark-blue: #00345b;
+  --color-electric-blue: #00a8ff;
+  --color-neon-cyan: #00dfff;
+  --color-neon-green: #9cff00;
+  --color-silver-text: #a5b7c5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #020609;
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #020609;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00a8ff, #9cff00);
+    border-radius: 9999px;
+  }
+}
+
+.alexflix-glass {
+  background: linear-gradient(155deg, rgba(6, 21, 33, 0.85), rgba(0, 52, 91, 0.34), rgba(2, 6, 9, 0.94));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.shadow-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 168, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 223, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes neonBlueGreenGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 22px rgba(0, 168, 255, 0.28),
+      inset 0 0 18px rgba(0, 223, 255, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 0 36px rgba(156, 255, 0, 0.32),
+      inset 0 0 24px rgba(0, 168, 255, 0.14);
+  }
+}
+
+.alexflix-glow-border {
+  animation: neonBlueGreenGlow 4.5s ease-in-out infinite;
+}
+
+@keyframes greenEyePulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 12px rgba(156, 255, 0, 0.85));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 24px rgba(156, 255, 0, 1));
+  }
+}
+
+.green-eye-glow {
+  animation: greenEyePulse 3.4s ease-in-out infinite;
+}
+
+.text-alexflix-glow {
+  text-shadow:
+    0 2px 24px rgba(0, 168, 255, 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.9);
+}
